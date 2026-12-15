@@ -1,0 +1,5 @@
+# Copy these lines into android/local.properties (not committed).
+# Android Studio adds sdk.dir to that file automatically.
+gasguard.firebaseDatabaseUrl=https://YOUR_DATABASE_INSTANCE.firebaseio.com/
+gasguard.firebaseAuthEmail=YOUR_FIREBASE_AUTH_EMAIL
+gasguard.firebaseAuthPassword=YOUR_FIREBASE_AUTH_PASSWORD

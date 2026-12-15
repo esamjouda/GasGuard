@@ -1,0 +1,27 @@
+# Secrets: never commit these
+**/serviceAccountKey.json
+**/google-services.json
+**/.env
+!**/.env.example
+**/local.properties
+**/secrets.h
+
+# Android / Gradle
+**/build/
+**/.gradle/
+**/.idea/
+**/.kotlin/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Node / Firebase
+**/node_modules/
+.firebase/
+*.log
+
+# OS and archives
+.DS_Store
+Thumbs.db
+*.zip
