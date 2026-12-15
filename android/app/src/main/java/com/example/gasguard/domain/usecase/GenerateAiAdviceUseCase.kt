@@ -26,7 +26,7 @@ class GenerateAiAdviceUseCase @Inject constructor() {
     // Firebase AI Logic model - initialized lazily
     private val generativeModel by lazy {
         Firebase.ai(backend = GenerativeBackend.googleAI())
-            .generativeModel("gemini-2.0-flash")
+            .generativeModel("gemini-3.8-flash")
     }
 
     /**
@@ -36,13 +36,14 @@ class GenerateAiAdviceUseCase @Inject constructor() {
         currentWeight: Float,
         gasPercentage: Float,
         daysLeft: Int,
-        recentSessions: List<CookingSession>
+        recentSessions: List<CookingSession>,
+        tareWeight: Float
     ): String {
         Log.d(TAG, "Generating AI advice: weight=$currentWeight, percentage=$gasPercentage%, days=$daysLeft, sessions=${recentSessions.size}")
 
         return try {
             // Try to get real AI advice from Firebase AI Logic
-            val aiAdvice = callFirebaseAI(currentWeight, gasPercentage, daysLeft, recentSessions)
+            val aiAdvice = callFirebaseAI(currentWeight, gasPercentage, daysLeft, recentSessions, tareWeight)
             if (aiAdvice.isNotBlank()) {
                 Log.d(TAG, "✅ Got AI advice from Firebase AI Logic")
                 aiAdvice
@@ -63,9 +64,10 @@ class GenerateAiAdviceUseCase @Inject constructor() {
         currentWeight: Float,
         gasPercentage: Float,
         daysLeft: Int,
-        recentSessions: List<CookingSession>
+        recentSessions: List<CookingSession>,
+        tareWeight: Float
     ): String {
-        val prompt = buildPrompt(currentWeight, gasPercentage, daysLeft, recentSessions)
+        val prompt = buildPrompt(currentWeight, gasPercentage, daysLeft, recentSessions, tareWeight)
         Log.d(TAG, "Calling Firebase AI Logic with prompt length: ${prompt.length}")
 
         // Use Firebase AI Logic SDK - much simpler than REST API!
@@ -88,7 +90,8 @@ class GenerateAiAdviceUseCase @Inject constructor() {
         currentWeight: Float,
         gasPercentage: Float,
         daysLeft: Int,
-        recentSessions: List<CookingSession>
+        recentSessions: List<CookingSession>,
+        tareWeight: Float
     ): String {
         val dateFormatter = DateTimeFormatter.ofPattern("MMM dd, HH:mm")
 
@@ -119,7 +122,7 @@ class GenerateAiAdviceUseCase @Inject constructor() {
             "No recent cooking sessions recorded yet."
         }
 
-        val netGas = (currentWeight - 14.5f).coerceAtLeast(0f) // Approximate net gas
+        val netGas = (currentWeight - tareWeight).coerceAtLeast(0f) // Net gas above the configured empty-cylinder weight
 
         return """
             |You are a smart kitchen assistant analyzing LPG gas cylinder usage for a home user.

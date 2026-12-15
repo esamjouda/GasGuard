@@ -64,6 +64,6 @@ object AppModule {
     }
 
     // NOTE: Firebase AI Logic (Gemini) is initialized directly in GenerateAiAdviceUseCase
-    // using Firebase.ai(backend = GenerativeBackend.googleAI()).generativeModel("gemini-2.0-flash")
+    // using Firebase.ai(backend = GenerativeBackend.googleAI()).generativeModel("gemini-3.8-flash")
     // No need for Retrofit or manual API key handling!
 }

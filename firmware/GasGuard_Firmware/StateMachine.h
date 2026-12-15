@@ -12,12 +12,12 @@ struct StateConfig {
     static constexpr float MAX_REALISTIC_RATE_1MIN = 0.008f; 
 
     // --- Time Thresholds ---
-    static constexpr unsigned long COOKING_CONFIRM_TIME = 60000;   // 2 min
-    static constexpr unsigned long COOKING_END_TIMEOUT  = 60000;   // 3 min
+    static constexpr unsigned long COOKING_CONFIRM_TIME = 60000;   // 1 min
+    static constexpr unsigned long COOKING_END_TIMEOUT  = 60000;   // 1 min
     static constexpr unsigned long REFILL_DISPLAY_TIME  = 5000;     // 5 sec
     
     // --- Thresholds ---
-    static constexpr float REFILL_THRESHOLD = .0f;   // 500g increase
+    static constexpr float REFILL_THRESHOLD = 0.5f;  // 500 g increase (kg)
     static constexpr int GAS_CLEAR_PPM      = 300;      // Below this = safe
     
     // --- Refill Detection Window (shorter than full history) ---

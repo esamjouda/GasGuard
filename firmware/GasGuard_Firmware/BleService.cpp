@@ -167,7 +167,8 @@ void BleService::onWrite(BLECharacteristic* pCharacteristic) {
     
     if (value.length() > 0) {
         Serial.print("BLE CMD: ");
-        Serial.println(value);
+        // Never print provisioning payloads: they carry the Wi-Fi password.
+        Serial.println(value.startsWith("PROV:") ? String("PROV:<redacted>") : value);
 
         if (value.startsWith("PROV:")) {
             String payload = value.substring(5); 

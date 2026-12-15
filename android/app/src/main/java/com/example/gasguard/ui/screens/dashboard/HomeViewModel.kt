@@ -763,7 +763,8 @@ class HomeViewModel @Inject constructor(
                     currentWeight = weight,
                     gasPercentage = percentage,
                     daysLeft = days,
-                    recentSessions = sessions.take(30) // Send more data to AI
+                    recentSessions = sessions.take(30), // Send more data to AI
+                    tareWeight = _currentTareWeight.value
                 )
 
                 _uiState.update { it.copy(aiAdvice = advice, isAiLoading = false) }

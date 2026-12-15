@@ -664,7 +664,7 @@ class GasBleManager @Inject constructor(
                     }
                 }
 
-                Log.d(TAG, "Command sent: $command")
+                Log.d(TAG, "Command sent: ${if (command.startsWith("PROV:")) "PROV:<redacted>" else command}")
             } catch (e: Exception) {
                 operationComplete()
             }
